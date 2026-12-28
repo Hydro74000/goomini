@@ -106,7 +106,7 @@ Configured under **System Settings → Shortcuts → Applications** (KDE) or **S
 ./packaging/build_appimage.sh
 ```
 
-Produces `dist/Goomini-0.4.1-x86_64.AppImage` bundling Python, PySide6/Qt 6, QML, `dbus-python`, GLib, and all desktop integrations (only `agy-cli` remains external, and can be updated from *Settings → Account & Updates → Update agy*).
+Produces `dist/Goomini-0.5.0-x86_64.AppImage` bundling Python, PySide6/Qt 6, QML, `dbus-python`, GLib, and all desktop integrations (only `agy-cli` remains external, and can be updated from *Settings → Account & Updates → Update agy*).
 
 The AppImage includes **AppStream** metadata (`org.goomini.metainfo.xml`), `X-AppImage-Version`, and **zsync** update info (`gh-releases-zsync`): natively compatible with **Gear Lever**, **AppImageUpdate**, **Zap**, and **AM**.
 

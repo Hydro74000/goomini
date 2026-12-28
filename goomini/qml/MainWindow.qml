@@ -1931,15 +1931,7 @@ ApplicationWindow {
                                                 text: "✎"
                                                 ToolTip.visible: hovered
                                                 ToolTip.text: backend.i18n["composer.edit_queued_tooltip"]
-                                                onClicked: {
-                                                    var restored = backend.popQueuedToEditor(modelData.id)
-                                                    if (restored) {
-                                                        promptInput.text = promptInput.text
-                                                            ? (promptInput.text + "\n" + restored)
-                                                            : restored
-                                                        promptInput.forceActiveFocus()
-                                                    }
-                                                }
+                                                onClicked: backend.popQueuedToEditor(modelData.id)
                                                 contentItem: Text {
                                                     text: parent.text
                                                     color: backend.theme.textMuted

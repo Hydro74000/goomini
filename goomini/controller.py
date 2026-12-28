@@ -1525,7 +1525,12 @@ class GoominiController(QObject):
             self.attachmentsChanged.emit()
         self.queueChanged.emit()
         self._sync_conversation_badges()
-        return str(item.get("text") or "")
+        text = str(item.get("text") or "")
+        if text:
+            # Emit draft insertion from the controller so it still runs safely after
+            # queueChanged destroys the QML Repeater delegate that triggered the click.
+            self.requestInsertDraft.emit(text, False)
+        return text
 
     @Slot(str)
     def sendHudPrompt(self, text: str) -> None:

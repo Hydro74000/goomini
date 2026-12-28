@@ -181,9 +181,12 @@ class TestConversationsModel(unittest.TestCase):
         self.assertEqual(ctrl.queuedCount, 3)
         self.assertEqual([q["text"] for q in ctrl.queuedMessages], ["Follow-up 1", "Follow-up 2", "Follow-up 3"])
 
-        # Pop to editor & remove
+        # Pop to editor & remove (must also emit requestInsertDraft so QML restores text after delegate teardown)
+        drafts: list[tuple[str, bool]] = []
+        ctrl.requestInsertDraft.connect(lambda txt, is_hud: drafts.append((txt, is_hud)))
         restored = ctrl.popQueuedToEditor(ctrl.queuedMessages[1]["id"])
         self.assertEqual(restored, "Follow-up 2")
+        self.assertEqual(drafts, [("Follow-up 2", False)])
         ctrl.removeQueuedMessage(ctrl.queuedMessages[1]["id"])
         self.assertEqual([q["text"] for q in ctrl.queuedMessages], ["Follow-up 1"])
 

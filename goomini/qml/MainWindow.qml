@@ -1678,7 +1678,7 @@ ApplicationWindow {
                                         onClicked: {
                                             if (modelData.action === "shot") backend.captureScreenshot("region", "main")
                                             else if (modelData.action === "clip") backend.attachClipboard("main")
-                                            else if (modelData.action === "mic") backend.toggleVoiceRecording("main")
+                                            else if (modelData.action === "mic") backend.toggleDictation("in_app")
                                             else if (modelData.action === "dir") folderDialog.open()
                                         }
                                     }
@@ -1931,15 +1931,7 @@ ApplicationWindow {
                                                 text: "✎"
                                                 ToolTip.visible: hovered
                                                 ToolTip.text: backend.i18n["composer.edit_queued_tooltip"]
-                                                onClicked: {
-                                                    var restored = backend.popQueuedToEditor(modelData.id)
-                                                    if (restored) {
-                                                        promptInput.text = promptInput.text
-                                                            ? (promptInput.text + "\n" + restored)
-                                                            : restored
-                                                        promptInput.forceActiveFocus()
-                                                    }
-                                                }
+                                                onClicked: backend.popQueuedToEditor(modelData.id)
                                                 contentItem: Text {
                                                     text: parent.text
                                                     color: backend.theme.textMuted
@@ -2053,10 +2045,22 @@ ApplicationWindow {
                             ToolButton {
                                 implicitWidth: 34
                                 implicitHeight: 32
-                                readonly property bool recActive: backend.isRecording && backend.recordingTarget === "main"
+                                readonly property bool recActive: (backend.isRecording && backend.recordingTarget === "main")
+                                    || (backend.dictationState === "recording" && backend.dictationMode === "in_app")
                                 ToolTip.visible: hovered
                                 ToolTip.text: backend.i18n["composer.voice_tooltip"]
-                                onClicked: backend.toggleVoiceRecording("main")
+                                onClicked: {
+                                    if (backend.isRecording && backend.recordingTarget === "main") {
+                                        backend.toggleVoiceRecording("main")
+                                    } else {
+                                        backend.toggleDictation("in_app")
+                                    }
+                                }
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.RightButton
+                                    onClicked: backend.toggleVoiceRecording("main")
+                                }
                                 contentItem: Item {
                                     IconGlyph {
                                         anchors.centerIn: parent
